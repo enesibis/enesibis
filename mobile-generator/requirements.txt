@@ -1,2 +1,0 @@
-Pillow>=10
-jsonschema>=4.18
