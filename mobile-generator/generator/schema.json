@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "firma.json",
+  "type": "object",
+  "required": ["clientKey", "appName", "shortName", "baseUrl", "allowedHosts", "android", "ios", "branding", "features"],
+  "additionalProperties": false,
+  "properties": {
+    "clientKey": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$"},
+    "appName": {"type": "string", "minLength": 1, "maxLength": 50},
+    "shortName": {"type": "string", "minLength": 1, "maxLength": 30},
+    "baseUrl": {"type": "string", "pattern": "^https://[^\\s/]+(/.*)?$"},
+    "allowedHosts": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z0-9.-]+$"}},
+    "android": {
+      "type": "object",
+      "required": ["packageName", "versionName", "versionCode"],
+      "additionalProperties": false,
+      "properties": {
+        "packageName": {"type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"},
+        "versionName": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "versionCode": {"type": "integer", "minimum": 1},
+        "minSdk": {"type": "integer", "default": 24},
+        "targetSdk": {"type": "integer", "default": 35}
+      }
+    },
+    "ios": {
+      "type": "object",
+      "required": ["bundleId", "version", "build"],
+      "additionalProperties": false,
+      "properties": {
+        "bundleId": {"type": "string", "pattern": "^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$"},
+        "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "build": {"type": "string", "pattern": "^\\d+$"},
+        "teamId": {"type": "string", "pattern": "^[A-Z0-9]{10}$"},
+        "deploymentTarget": {"type": "string", "default": "15.0"}
+      }
+    },
+    "branding": {
+      "type": "object",
+      "required": ["primaryColor", "icon"],
+      "additionalProperties": false,
+      "properties": {
+        "primaryColor": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "statusBarStyle": {"enum": ["light", "dark"], "default": "light"},
+        "icon": {"type": "string"},
+        "iconBackground": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "default": "#FFFFFF"},
+        "splash": {"type": "string"},
+        "splashBackground": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "default": "#FFFFFF"}
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "push": {"type": "boolean", "default": false},
+        "pullToRefresh": {"type": "boolean", "default": true},
+        "fileDownload": {"type": "boolean", "default": true},
+        "camera": {"type": "boolean", "default": false},
+        "barcodeScanner": {"type": "boolean", "default": false}
+      }
+    },
+    "firebase": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "android": {"type": "string"},
+        "ios": {"type": "string"}
+      }
+    },
+    "reviewNotes": {"type": "string"},
+    "demoAccount": {
+      "type": "object",
+      "properties": {"username": {"type": "string"}, "password": {"type": "string"}}
+    }
+  }
+}

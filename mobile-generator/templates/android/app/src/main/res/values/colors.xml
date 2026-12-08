@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">{{PRIMARY_COLOR}}</color>
+    <color name="splash_background">{{SPLASH_BACKGROUND}}</color>
+    <color name="ic_launcher_background">{{ICON_BACKGROUND}}</color>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">{{SHORT_NAME}}</string>
+    <string name="no_connection">İnternet bağlantısı yok</string>
+    <string name="download_started">İndirme başladı</string>
+</resources>
