@@ -36,13 +36,13 @@ DECLARE @ExecProc nvarchar(300)
 DECLARE @CompanyIDInt int
 
 /*
-	Eski kodda @DBName NULL ise 'USE ' + NULL = NULL olur ve EXEC hiçbir şey çalıştırmazdı.
-	Aynı davranış korunuyor: sessizce çıkılıyor.
+	Eski kodda @DBName NULL ise EXEC (@DataBase+@sql) içinde NULL parça boş sayılır ve sorgu
+	prosedürün bulunduğu (mevcut) veritabanında çalışırdı (test ile doğrulandı).
+	Aynı davranış korunuyor: @DBName NULL ise mevcut DB'nin sp_executesql'i kullanılır.
 */
 IF @DBName IS NULL
-	RETURN;
-
-IF @Trantype IN (11, 20)
+	SET @ExecProc = N'sys.sp_executesql';
+ELSE IF @Trantype IN (11, 20)
 BEGIN
 	/* Var olmayan / hatalı DB adı ile işlem yapılmasını engeller (eski kodda USE hata veriyordu). */
 	IF DB_ID(@DBName) IS NULL
